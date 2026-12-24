@@ -1362,41 +1362,29 @@ function renderCdmCard(c, split) {
 }
 
 function renderPseBufferCard(pse) {
-	pse = pse || {};
-	var used = Number(pse.used) || 0, free = Number(pse.free) || 0;
-	var total = used + free;
-	var pct = total > 0 ? used / total * 100 : 0;
-	/* FE+0x100 carries the hardware's own high-water mark of this pool
-	 * (SHARE_USED_CNT_MAX). A burst is emptied again within milliseconds, so the
-	 * instantaneous word a poll reads is back to zero by the time the card
-	 * renders; the peak is the only honest answer to "how close has this pool
-	 * come to running out". Undefined on a backend that predates the field. */
-	var peak = (pse.peak === undefined || pse.peak === null) ? null : (Number(pse.peak) || 0);
-	var peakPct = (peak !== null && total > 0) ? Math.min(100, peak / total * 100) : null;
-	/* The bar takes --ds-ok, the same token the Crypto Engine card's "Activated"
-	 * pill paints with, so the fill reads as one accent across the page. No live
-	 * "used / total" readout either: the pool sits at zero almost every sample,
-	 * so the head only names the resource and the row below carries the peak. */
-	var barOpts = {
-		pct: pct,
-		accent: 'var(--ds-ok)',
-		pill: true,
-		title: _('HW Buffer')
-	};
-	if (peakPct !== null) barOpts.peak = peakPct;
-	var body = [ aui.bar(barOpts) ];
-	if (peakPct !== null)
-		body.push(aui.row(_('Peak'),
-			_('Used') + ' ' + aui.fmtK(peak) + ' / ' + _('Total') + ' ' + aui.fmtK(total)
-			+ ' · ' + _('Share') + ' ' + aui.fmtPct(peakPct, 1)));
-	return aui.card({
-		name: _('PSE shared buffer'),
-	/* Current usage is near zero almost all the time, so the card tag shows the
-	 * peak share instead - the only number on this card that carries signal. */
-		tag: peakPct !== null ? aui.fmtPct(peakPct, 1) : '',
-		accent: 'var(--ai-npu)',
-		body: body
-	});
+    pse = pse || {};
+    var used = Number(pse.used) || 0;
+    var free = Number(pse.free) || 0;
+    var total = used + free;
+    var pct = total > 0 ? used / total * 100 : 0;
+
+    return aui.card({
+        name: _('PSE shared buffer'),
+        tag: aui.fmtPct(pct, 1),
+        accent: 'var(--ai-npu)',
+        body: [
+            aui.bar({
+                pct: pct,
+                accent: 'var(--ds-ok)',
+                pill: true,
+                title: _('HW Buffer')
+            }),
+            aui.row(
+                _('Used'),
+                aui.fmtK(used) + ' / ' + aui.fmtK(total)
+            )
+        ]
+    });
 }
 
 /* Map the backend's unavailability reason to a translatable sentence. */
