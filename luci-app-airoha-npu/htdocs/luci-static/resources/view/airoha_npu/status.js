@@ -30,7 +30,7 @@ var callCryptoInfo = rpc.declare({ object: 'luci.airoha_npu', method: 'getCrypto
 var callSetCpuSettings = rpc.declare({ object: 'luci.airoha_npu', method: 'setCpuSettings', params: ['governor', 'freq'] });
 
 var CPU_MIN_FREQ_KHZ = 500000;
-var CPU_MAX_FREQ_KHZ = 1400000;
+var CPU_MAX_FREQ_KHZ = 1450000;
 
 // Tracks whether the user has changed a CPU control select without saving yet.
 // While dirty, the 5s poll must NOT overwrite the selects with live sysfs values.
