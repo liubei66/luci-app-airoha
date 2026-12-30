@@ -89,10 +89,10 @@ _find_cpufreq_policy() {
 	return 1
 }
 
-# Keep the UI and every runtime control path within the supported 500-1400 MHz
+# Keep the UI and every runtime control path within the supported 500-1450 MHz
 # operating range. The packaged default remains 1200 MHz below.
 CPU_MIN_FREQ_KHZ=500000
-CPU_MAX_FREQ_KHZ=1400000
+CPU_MAX_FREQ_KHZ=1450000
 
 _cpu_frequencies() {
 	local dir="$1" freq values
