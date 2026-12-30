@@ -16,9 +16,9 @@
 START=89
 
 CPUFREQ_ROOT=/sys/devices/system/cpu/cpufreq
-# The board supports 500-1400 MHz; keep the default selection at 1200 MHz.
+# The board supports 500-1450 MHz; keep the default selection at 1200 MHz.
 CPU_MIN_FREQ_KHZ=500000
-CPU_MAX_FREQ_KHZ=1400000
+CPU_MAX_FREQ_KHZ=1450000
 CPU_DEFAULT_GOVERNOR=ondemand
 CPU_DEFAULT_MAX_FREQ_KHZ=1200000
 # Bounded wait for cpufreq to show up during early boot.
